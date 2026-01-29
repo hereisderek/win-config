@@ -27,9 +27,29 @@ function Invoke-SystemTweaks {
             "show_hidden_files" { Show-HiddenFiles }
             "set_dark_mode" { Set-DarkMode }
             "enable_game_mode" { Enable-GameMode }
+            "disable_search_web_results" { Set-SearchSettings -DisableWebSearch }
+            "disable_mouse_acceleration" { Disable-MouseAcceleration }
             default { Write-Host " [System] Unknown setting: $setting" -ForegroundColor Yellow }
         }
     }
+}
+
+function Set-SearchSettings {
+    param([switch]$DisableWebSearch)
+    if ($DisableWebSearch) {
+        Write-Host " [System] Disabling Bing search from Start Menu..."
+        $key = "HKCU:\Software\Policies\Microsoft\Windows\Explorer"
+        if (-not (Test-Path $key)) { New-Item -Path $key -Force | Out-Null }
+        Set-ItemProperty -Path $key -Name "DisableSearchBoxSuggestions" -Value 1 -Force
+    }
+}
+
+function Disable-MouseAcceleration {
+    Write-Host " [System] Disabling Mouse Acceleration..."
+    $key = "HKCU:\Control Panel\Mouse"
+    Set-ItemProperty -Path $key -Name "MouseSpeed" -Value "0" -Force
+    Set-ItemProperty -Path $key -Name "MouseThreshold1" -Value "0" -Force
+    Set-ItemProperty -Path $key -Name "MouseThreshold2" -Value "0" -Force
 }
 
 function Remove-Bloatware {
