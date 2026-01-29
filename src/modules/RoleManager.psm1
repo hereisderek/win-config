@@ -6,6 +6,7 @@ function Invoke-RoleResolution {
 
     $CombinedApps = @()
     $CombinedSettings = @()
+    $CombinedTasks = @()
 
     foreach ($roleName in $SelectedRoles) {
         if ($Config.roles.ContainsKey($roleName)) {
@@ -16,9 +17,14 @@ function Invoke-RoleResolution {
                 $CombinedApps += $roleData.apps
             }
 
-            # Merge Settings
+            # Merge Settings (System Tweaks)
             if ($roleData.settings) {
                 $CombinedSettings += $roleData.settings
+            }
+
+            # Merge Tasks (Specialized Tasks)
+            if ($roleData.tasks) {
+                $CombinedTasks += $roleData.tasks
             }
         } else {
             Write-Warning "Role '$roleName' not found in configuration."
@@ -26,16 +32,18 @@ function Invoke-RoleResolution {
     }
 
     # Dedup Apps (by ID)
-    # Depending on how parser returns generic lists, we convert to custom objects if needed or simply dedup
-    # We assume 'id' is the unique key
+    # Config defines apps as objects: { id: "Vendor.App" }
+    # We want to return unique objects.
     $UniqueApps = $CombinedApps | Sort-Object -Property id -Unique
 
-    # Dedup Settings
+    # Dedup Settings & Tasks (Strings)
     $UniqueSettings = $CombinedSettings | Select-Object -Unique
+    $UniqueTasks = $CombinedTasks | Select-Object -Unique
 
     return @{
-        apps = $UniqueApps
-        settings = $UniqueSettings
+        Apps = $UniqueApps
+        Settings = $UniqueSettings
+        Tasks = $UniqueTasks
     }
 }
 Export-ModuleMember -Function Invoke-RoleResolution

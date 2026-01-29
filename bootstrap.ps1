@@ -1,12 +1,13 @@
 <#
 .SYNOPSIS
     Bootstrap script for Windows Configuration.
-    Usage: Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex (New-Object System.Net.WebClient).DownloadString('https://raw.githubusercontent.com/USERNAME/REPO/main/win-config/bootstrap.ps1')
+    Usage: Set-ExecutionPolicy Bypass -Scope Process -Force; iex (irm 'https://raw.githubusercontent.com/YOUR_USER/win-config/main/bootstrap.ps1')
 #>
 
 param (
-    [string]$RepoUrl = "https://github.com/USERNAME/REPO.git", # Replace with actual repo
-    [string]$Branch = "main"
+    [string]$Source = "", # User/Repo (e.g., "myuser/win-config") or URL
+    [string]$Branch = "main",
+    [switch]$Local
 )
 
 # ---------------------------------------------------------
@@ -14,65 +15,78 @@ param (
 # ---------------------------------------------------------
 if (-not ([Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole] "Administrator")) {
     Write-Warning "Script needs to run as Administrator. Elevating..."
-    Start-Process powershell.exe -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$PSCommandPath`" $PSBoundParameters" -Verb RunAs
+    $newProcess = Start-Process powershell.exe -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$PSCommandPath`" $($PSBoundParameters.Keys | ForEach-Object { "-$_ $($PSBoundParameters[$_])" })" -Verb RunAs -PassThru
     exit
 }
 
-Write-Host " [Initial Setup] Starting Bootstrap..." -ForegroundColor Cyan
+Write-Host " [Bootstrap] Starting..." -ForegroundColor Cyan
 
 # ---------------------------------------------------------
-# 2. Prerequisites Check (Git)
+# 2. Prerequisites (Git)
 # ---------------------------------------------------------
-function Test-Command ($command) {
-    return (Get-Command $command -ErrorAction SilentlyContinue) -ne $null
-}
-
-if (-not (Test-Command "git")) {
+if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
     Write-Host " [Pre-req] Git not found. Installing via WinGet..." -ForegroundColor Yellow
     winget install --id Git.Git -e --source winget --accept-package-agreements --accept-source-agreements --silent
     if ($LASTEXITCODE -ne 0) {
         Write-Error "Failed to install Git. Please install Git manually and retry."
-        return
+        exit 1
     }
-    # Refresh env vars
+    # Refresh env vars for current session
     $env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User")
 }
 
 # ---------------------------------------------------------
-# 3. Clone/Update Setup Files
+# 3. Determine Execution Mode
 # ---------------------------------------------------------
-$WorkDir = "$env:TEMP\win-config-setup"
-if (Test-Path $WorkDir) {
-    Write-Host " [Setup] Cleaning up old temporary files..." -ForegroundColor Gray
-    Remove-Item -Path $WorkDir -Recurse -Force -ErrorAction SilentlyContinue
+$LocalSetupPath = Join-Path $PSScriptRoot "src\setup.ps1"
+
+if ($Local -or (Test-Path $LocalSetupPath)) {
+    Write-Host " [Bootstrap] Local installation detected." -ForegroundColor Green
+    $TargetDir = $PSScriptRoot
+} 
+else {
+    # Remote Execution
+    $WorkDir = "$env:TEMP\win-config-setup"
+    if (Test-Path $WorkDir) { Remove-Item $WorkDir -Recurse -Force -ErrorAction SilentlyContinue }
+    
+    # Determine Repo URL
+    if ([string]::IsNullOrWhiteSpace($Source)) {
+        # Try to detect from command history if run via IRM
+        $history = Get-History -Count 1 -ErrorAction SilentlyContinue
+        if ($history.CommandLine -match "irm\s+['""]?(?<url>http[s]?://raw.githubusercontent.com/(?<user>[^/]+)/(?<repo>[^/]+)/)") {
+             $Source = "$($Matches['user'])/$($Matches['repo'])"
+             Write-Host " [Bootstrap] Auto-detected source: $Source" -ForegroundColor Gray
+        } else {
+             # Default fallback
+             $Source = "YourUser/win-config" 
+             Write-Warning " [Bootstrap] No source specified. Defaulting to $Source. Use -Source 'user/repo' to override."
+        }
+    }
+
+    $RepoUrl = if ($Source -match "^http") { $Source } else { "https://github.com/$Source.git" }
+    
+    Write-Host " [Bootstrap] Cloning $RepoUrl ($Branch)..." -ForegroundColor Cyan
+    try {
+        git clone -b $Branch $RepoUrl $WorkDir --quiet --depth 1
+    } catch {
+        Write-Error "Failed to clone repository. Check URL and Internet connection."
+        exit 1
+    }
+    $TargetDir = $WorkDir
 }
 
-Write-Host " [Setup] Cloning configuration repository..." -ForegroundColor Cyan
-try {
-    # If specific repo is passed in session or args, use it.
-    # Checks if we can clone
-    git clone -b $Branch $RepoUrl $WorkDir
-}
-catch {
-    Write-Error "Failed to clone repository. Check URL and Internet connection."
-    exit 1
-}
-
 # ---------------------------------------------------------
-# 4. Handover to Orchestrator
+# 4. Launch Orchestrator
 # ---------------------------------------------------------
-$SetupScript = "$WorkDir\win-config\setup.ps1"
-if (-not (Test-Path $SetupScript)) {
-    # Try root if structure is different
-    $SetupScript = "$WorkDir\setup.ps1" 
-}
+$SetupScript = Join-Path $TargetDir "src\setup.ps1"
 
 if (Test-Path $SetupScript) {
-    Write-Host " [Setup] Launching main orchestrator..." -ForegroundColor Green
-    Set-Location -Path (Split-Path $SetupScript)
+    Write-Host " [Bootstrap] Launching orchestrator..." -ForegroundColor Green
+    # Pass remaining arguments or just defaults
+    # Note: We don't pass -Roles here, user can modify setup.ps1 call or we could forward args.
+    # For now, we just launch it.
+    Set-Location $TargetDir
     & $SetupScript
-}
-else {
-    Write-Error "Could not find setup.ps1 in downloaded files."
-    Get-ChildItem $WorkDir -Recurse | Select-Object FullName
+} else {
+    Write-Error "Could not find setup.ps1 at $SetupScript"
 }

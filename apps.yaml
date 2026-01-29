@@ -1,0 +1,356 @@
+- name: "Command Line Tools"
+  apps:
+    - name: "Git"
+      id: "Git.Git"
+      selected: true
+    - name: "Node.js (LTS)"
+      id: "OpenJS.NodeJS.LTS"
+      selected: true
+    - name: "Python 3"
+      id: "Python.Python.3"
+      selected: true
+    - name: "yt-dlp"
+      id: "yt-dlp.yt-dlp"
+      selected: false
+    - name: "FFmpeg"
+      id: "Gyan.FFmpeg"
+      selected: false
+    - name: "cURL"
+      id: "Curl.Curl"
+      selected: false
+    - name: "Wget"
+      id: "JernejSimoncic.Wget"
+      selected: false
+
+- name: "Win11 Features"
+  apps:
+    - name: ".NET Runtime"
+      id: "Microsoft.DotNet.DesktopRuntime.6"
+      selected: true
+    - name: "Visual C++ Redistributable 2015-2022"
+      id: "Microsoft.VCRedist.2015+.x64"
+      selected: true
+
+- name: "Browsers"
+  apps:
+    - name: "Google Chrome"
+      id: "Google.Chrome"
+      selected: true
+    - name: "Mozilla Firefox"
+      id: "Mozilla.Firefox"
+      selected: false
+    - name: "Brave Browser"
+      id: "Brave.Brave"
+      selected: false
+
+- name: "Utilities"
+  apps:
+    - name: "7-Zip"
+      id: "7zip.7zip"
+      selected: true
+    - name: "NanaZip"
+      id: "M2Team.NanaZip"
+      selected: false
+    - name: "WinRAR"
+      id: "RARLab.WinRAR"
+      selected: false
+    - name: "PowerToys"
+      id: "Microsoft.PowerToys"
+      selected: true
+    - name: "Windows Terminal"
+      id: "Microsoft.WindowsTerminal"
+      selected: true
+    - name: "Everything Search"
+      id: "voidtools.Everything"
+      selected: true
+    - name: "WizTree"
+      id: "AntibodySoftware.WizTree"
+      selected: false
+    - name: "WinDirStat"
+      id: "WinDirStat.WinDirStat"
+      selected: false
+    - name: "Rufus"
+      id: "Rufus.Rufus"
+      selected: false
+    - name: "BleachBit"
+      id: "BleachBit.BleachBit"
+      selected: false
+    - name: "Process Explorer"
+      id: "Microsoft.Sysinternals.ProcessExplorer"
+      selected: false
+    - name: "RustDesk"
+      id: "RustDesk.RustDesk"
+      selected: false
+
+- name: "Media & Capture"
+  apps:
+    - name: "VLC Media Player"
+      id: "VideoLAN.VLC"
+      selected: true
+    - name: "OBS Studio"
+      id: "OBSProject.OBSStudio"
+      selected: false
+    - name: "ShareX"
+      id: "ShareX.ShareX"
+      selected: true
+    - name: "Pixpin"
+      id: "Pixpin.Pixpin"
+      selected: false
+    - name: "Greenshot"
+      id: "Greenshot.Greenshot"
+      selected: false
+    - name: "Audacity"
+      id: "Audacity.Audacity"
+      selected: false
+
+- name: "Notes & Documents"
+  apps:
+    - name: "Notion"
+      id: "Notion.Notion"
+      selected: true
+    - name: "Obsidian"
+      id: "Obsidian.Obsidian"
+      selected: false
+    - name: "Evernote"
+      id: "Evernote.Evernote"
+      selected: false
+    - name: "Joplin"
+      id: "Joplin.Joplin"
+      selected: false
+    - name: "Adobe Acrobat Reader"
+      id: "Adobe.Acrobat.Reader.64-bit"
+      selected: false
+    - name: "SumatraPDF"
+      id: "SumatraPDF.SumatraPDF"
+      selected: false
+
+- name: "Security & Privacy"
+  apps:
+    - name: "Bitwarden"
+      id: "Bitwarden.Bitwarden"
+      selected: false
+    - name: "1Password"
+      id: "AgileBits.1Password"
+      selected: false
+    - name: "KeePassXC"
+      id: "KeePassXC.KeePassXC"
+      selected: false
+
+- name: "VPN & Network"
+  apps:
+    - name: "ProtonVPN"
+      id: "ProtonVPN.ProtonVPN"
+      selected: false
+    - name: "NordVPN"
+      id: "NordVPN.NordVPN"
+      selected: false
+    - name: "Windscribe"
+      id: "Windscribe.Windscribe"
+      selected: false
+    - name: "ExpressVPN"
+      id: "ExpressVPN.ExpressVPN"
+      selected: false
+    - name: "WireGuard"
+      id: "WireGuard.WireGuard"
+      selected: false
+    - name: "OpenVPN Connect"
+      id: "OpenVPN.Connect"
+      selected: false
+    - name: "ZeroTier One"
+      id: "ZeroTier.One"
+      selected: false
+    - name: "Tailscale"
+      id: "Tailscale.Tailscale"
+      selected: false
+    - name: "V2RayN"
+      id: "2dust.v2rayN"
+      selected: false
+    - name: "Wireshark"
+      id: "WiresharkFoundation.Wireshark"
+      selected: false
+    - name: "Charles Proxy"
+      id: "Charles.Charles"
+      selected: false
+
+- name: "Gaming"
+  apps:
+    - name: "Steam"
+      id: "Valve.Steam"
+      selected: false
+    - name: "Epic Games Launcher"
+      id: "EpicGames.EpicGamesLauncher"
+      selected: false
+    - name: "Discord"
+      id: "Discord.Discord"
+      selected: true
+    - name: "Razer Cortex"
+      id: "Razer.Cortex"
+      selected: false
+    - name: "Xbox Game Bar"
+      id: "Microsoft.GamingApp"
+      selected: false
+
+- name: "Development Tools"
+  apps:
+    - name: "VS Code"
+      id: "Microsoft.VisualStudioCode"
+      selected: true
+    - name: "JetBrains Toolbox"
+      id: "JetBrains.Toolbox"
+      selected: true
+    - name: "Sublime Text"
+      id: "SublimeHQ.SublimeText"
+      selected: false
+    - name: "Visual Studio 2022 Community"
+      id: "Microsoft.VisualStudio.2022.Community"
+      selected: false
+    - name: "Warp Terminal"
+      id: "Warp.Warp"
+      selected: false
+    - name: "Termius"
+      id: "Termius.Termius"
+      selected: false
+
+- name: "Backend & Cloud"
+  apps:
+    - name: "Docker Desktop"
+      id: "Docker.DockerDesktop"
+      selected: false
+    - name: "Go"
+      id: "Golang.Go"
+      selected: false
+    - name: "Rustup"
+      id: "Rustlang.Rustup"
+      selected: false
+    - name: "Anaconda"
+      id: "Anaconda.Anaconda3"
+      selected: false
+    - name: "Postman"
+      id: "Postman.Postman"
+      selected: false
+    - name: "Insomnia"
+      id: "Insomnia.Insomnia"
+      selected: false
+    - name: "DBeaver"
+      id: "dbeaver.dbeaver"
+      selected: false
+    - name: "HeidiSQL"
+      id: "HeidiSQL.HeidiSQL"
+      selected: false
+    - name: "MongoDB Compass"
+      id: "MongoDB.Compass.Full"
+      selected: false
+    - name: "VirtualBox"
+      id: "Oracle.VirtualBox"
+      selected: false
+    - name: "VMware Workstation Player"
+      id: "VMware.WorkstationPlayer"
+      selected: false
+
+- name: "Android Development"
+  apps:
+    - name: "Android Studio"
+      id: "Google.AndroidStudio"
+      selected: false
+    - name: "Microsoft OpenJDK 17"
+      id: "Microsoft.OpenJDK.17"
+      selected: false
+    - name: "Flutter SDK"
+      id: "Flutter.Flutter"
+      selected: false
+
+- name: "Productivity"
+  apps:
+    - name: "Microsoft Office 365"
+      id: "Microsoft.Office"
+      selected: false
+    - name: "LibreOffice"
+      id: "TheDocumentFoundation.LibreOffice"
+      selected: false
+    - name: "Microsoft To Do"
+      id: "Microsoft.ToDo"
+      selected: false
+    - name: "Zoom"
+      id: "Zoom.Zoom"
+      selected: false
+    - name: "Slack"
+      id: "SlackTechnologies.Slack"
+      selected: false
+    - name: "Microsoft Teams"
+      id: "Microsoft.Teams"
+      selected: false
+    - name: "Telegram"
+      id: "Telegram.TelegramDesktop"
+      selected: false
+    - name: "WhatsApp"
+      id: "WhatsApp.WhatsApp"
+      selected: false
+    - name: "Signal"
+      id: "OpenWhisperSystems.Signal"
+      selected: false
+
+- name: "Design Tools"
+  apps:
+    - name: "Adobe Creative Cloud"
+      id: "Adobe.CreativeCloud"
+      selected: false
+    - name: "Figma"
+      id: "Figma.Figma"
+      selected: false
+    - name: "Inkscape"
+      id: "Inkscape.Inkscape"
+      selected: false
+    - name: "GIMP"
+      id: "GIMP.GIMP"
+      selected: false
+    - name: "Krita"
+      id: "Krita.Krita"
+      selected: false
+    - name: "Blender"
+      id: "BlenderFoundation.Blender"
+      selected: false
+
+- name: "Hardware Utilities"
+  apps:
+    - name: "CPU-Z"
+      id: "CPUID.CPU-Z"
+      selected: false
+    - name: "GPU-Z"
+      id: "TechPowerUp.GPU-Z"
+      selected: false
+    - name: "HWMonitor"
+      id: "CPUID.HWMonitor"
+      selected: false
+    - name: "CrystalDiskInfo"
+      id: "CrystalDewWorld.CrystalDiskInfo"
+      selected: false
+    - name: "Speccy"
+      id: "Piriform.Speccy"
+      selected: false
+    - name: "AIDA64 Extreme"
+      id: "FinalWire.AIDA64.Extreme"
+      selected: false
+    - name: "Intel XTU"
+      id: "Intel.XTU"
+      selected: false
+
+- name: "System Maintenance"
+  apps:
+    - name: "CCleaner"
+      id: "Piriform.CCleaner"
+      selected: false
+    - name: "Defraggler"
+      id: "Piriform.Defraggler"
+      selected: false
+    - name: "Recuva"
+      id: "Piriform.Recuva"
+      selected: false
+    - name: "Macrium Reflect Free"
+      id: "ParamountSoftware.MacriumReflect.Free"
+      selected: false
+    - name: "Snappy Driver Installer"
+      id: "Snappy.DriverInstaller"
+      selected: false
+    - name: "DriverStore Explorer"
+      id: "Lostindark.DriverStoreExplorer"
+      selected: false

@@ -3,6 +3,19 @@
 ## Overview
 This project provides a robust, modular, and automated solution for configuring Windows 11 environments based on specific user roles (e.g., Gaming, Android Dev, Backend Dev). It is designed to be executed via a simple PowerShell one-liner on a fresh installation.
 
+## Usage
+
+### One-Liner (Remote)
+Designed for fresh installs. It auto-detects your fork's URL from the command itself:
+```powershell
+Set-ExecutionPolicy Bypass -Scope Process -Force; iex (irm 'https://raw.githubusercontent.com/YOUR_USER/win-config/main/bootstrap.ps1')
+```
+
+### Local Execution (Manual Clone)
+If you have already cloned the repository:
+1. Run `.\setup.ps1` as Administrator.
+2. Optionally pass roles: `.\setup.ps1 -Roles common,gaming -Interactive`.
+
 ## Architecture
 
 ### 1. Configuration (`config.yaml`)

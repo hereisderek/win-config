@@ -1,8 +1,10 @@
-
 function Invoke-Task-install_jdk {
     param($Config, $DryRun)
     if ($DryRun) { Write-Host "   [DryRun] Installing JDK 17 (LTS)..."; return }
     
+    # Check if already installed to avoid redundant winget calls if not needed, 
+    # though AppInstaller handles this too. 
+    # This task might be useful if not using the App list for JDK.
     Write-Host "   Installing Microsoft OpenJDK 17..."
     winget install --id Microsoft.OpenJDK.17 -e --silent --accept-package-agreements
 }
@@ -36,9 +38,15 @@ function Invoke-Task-setup_wsl2 {
 
 function Invoke-Task-git_config {
     param($Config, $DryRun)
-    $name = $Config.tasks.git_config.user_name
-    $email = $Config.tasks.git_config.user_email
+    # Expects config to have tasks_config.git_config
+    $name = $Config.tasks_config.git_config.user_name
+    $email = $Config.tasks_config.git_config.user_email
     
+    if (-not $name -or -not $email) {
+        Write-Warning "   [!] Git config missing in tasks_config. Skipping."
+        return
+    }
+
     Write-Host "   Setting Git Global Config to $name / $email"
     if ($DryRun) { return }
 

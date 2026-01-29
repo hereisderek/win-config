@@ -12,7 +12,13 @@ paths:
   library_root: "D:\\Library"
   workspace_root: "D:\\Workspace"
   user_data_root: "D:\\Data"
-  redirect_user_folders: true # Moves Desktop, Documents, etc. to user_data_root
+  redirect_user_folders: true 
+
+# Task Specific Configuration
+tasks_config:
+  git_config:
+    user_name: "Your Name"
+    user_email: "your.email@example.com"
 
 # Role Definitions
 roles:
@@ -27,6 +33,8 @@ roles:
     settings:
       - enable_clipboard_history
       - disable_search_web_results
+    tasks:
+      - git_config
 
   productivity:
     description: "Light office work and communication"
@@ -63,9 +71,8 @@ roles:
       - id: Microsoft.VisualStudioCode
       - id: Postman.Postman
       - id: Python.Python.3
-    settings:
-      - enable_wsl
-      - associate_py_files
+    tasks:
+      - setup_wsl2
 
   android-dev:
     description: "Android mobile development"
@@ -73,9 +80,8 @@ roles:
       - id: JetBrains.Toolbox
       - id: Google.AndroidStudio
       - id: Microsoft.OpenJDK.17
-    settings:
-      - set_java_home
-      - set_android_home
+    tasks:
+      - setup_android_sdk_paths
 
 # Detailed App Configuration (Optional overrides)
 apps_config:

@@ -26,10 +26,7 @@ if (-not (Test-Path $ConfigFile)) {
 }
 
 Write-Host "[*] Loading configuration from $ConfigFile..."
-# We need a YAML parser. PowerShell 7 has native, but for 5.1 compatibility we might need a hack or wrapper.
-# For robustness, we'll assume a helper function `ConvertFrom-Yaml` is available in our Utils module 
-# OR we do a simple rough parse if we want to avoid dependencies. 
-# Ideally, we install powershell-yaml module.
+# Install powershell-yaml if missing
 if (-not (Get-Module -ListAvailable powershell-yaml)) {
     Write-Host "[*] Installing powershell-yaml module..."
     Install-Module powershell-yaml -Scope CurrentUser -Force -SkipPublisherCheck -AllowClobber
@@ -39,45 +36,38 @@ Import-Module powershell-yaml
 $Config = Get-Content -Raw $ConfigFile | ConvertFrom-Yaml
 
 # 2. Resolve Roles
-Write-Host "[*] resolving roles: $($Roles -join ', ')"
-$FinalApps = @()
-$FinalTasks = @()
-$FinalTweaks = @()
+Write-Host "[*] Resolving roles: $($Roles -join ', ')"
+$Resolution = Invoke-RoleResolution -Config $Config -SelectedRoles $Roles
 
-foreach ($roleName in $Roles) {
-    if ($Config.roles.$roleName) {
-        $r = $Config.roles.$roleName
-        if ($r.apps) { $FinalApps += $r.apps }
-        if ($r.tasks) { $FinalTasks += $r.tasks }
-        if ($r.system_tweaks) { 
-            # Complex object merging is simpler in loop
-            $FinalTweaks += $r.system_tweaks 
-        }
-        Write-Host "   [+] Added role: $roleName" -ForegroundColor Green
-    } else {
-        Write-Warning "Role '$roleName' not found in config."
-    }
-}
+$FinalApps = $Resolution.Apps
+$FinalSettings = $Resolution.Settings
+$FinalTasks = $Resolution.Tasks
 
-$FinalApps = $FinalApps | Select-Object -Unique
+Write-Host "   [+] Found $($FinalApps.Count) apps, $($FinalSettings.Count) settings, $($FinalTasks.Count) tasks." -ForegroundColor Gray
 
 # 3. System Tweaks (Early Stage)
-Write-Host "`n[*] Applying System Tweaks..."
-Invoke-SystemTweaks -Config $Config -Tweaks $FinalTweaks -DryRun $DryRun
+if ($FinalSettings.Count -gt 0) {
+    Write-Host "`n[*] Applying System Tweaks..."
+    Invoke-SystemTweaks -Config $Config -Tweaks $FinalSettings -DryRun $DryRun
+}
 
 # 4. App Installation
-Write-Host "`n[*] Installing Applications..."
-Invoke-AppInstall -Apps $FinalApps -Overrides $Config.app_overrides -GlobalSettings $Config.settings -DryRun $DryRun
+if ($FinalApps.Count -gt 0) {
+    Write-Host "`n[*] Installing Applications..."
+    Invoke-AppInstall -Apps $FinalApps -Overrides $Config.apps_config -GlobalSettings $Config.paths -DryRun $DryRun
+}
 
 # 5. Specialized Tasks
-Write-Host "`n[*] Running Specialized Tasks..."
-foreach ($task in $FinalTasks | Select-Object -Unique) {
-    $TaskFunction = "Invoke-Task-$task"
-    if (Get-Command $TaskFunction -ErrorAction SilentlyContinue) {
-        Write-Host "   [>] Executing $task..."
-        & $TaskFunction -Config $Config -DryRun $DryRun
-    } else {
-        Write-Warning "   [!] Task handler '$TaskFunction' not implemented."
+if ($FinalTasks.Count -gt 0) {
+    Write-Host "`n[*] Running Specialized Tasks..."
+    foreach ($task in $FinalTasks) {
+        $TaskFunction = "Invoke-Task-$task"
+        if (Get-Command $TaskFunction -ErrorAction SilentlyContinue) {
+            Write-Host "   [>] Executing $task..."
+            & $TaskFunction -Config $Config -DryRun $DryRun
+        } else {
+            Write-Warning "   [!] Task handler '$TaskFunction' not implemented."
+        }
     }
 }
 
