@@ -1,0 +1,93 @@
+version: 1.0
+
+# Global preferences
+preferences:
+  enable_telemetry: false
+  show_hidden_files: true
+  show_file_extensions: true
+
+# System Paths & predefined locations
+paths:
+  install_root: "D:\\Programs"
+  library_root: "D:\\Library"
+  workspace_root: "D:\\Workspace"
+  user_data_root: "D:\\Data"
+  redirect_user_folders: true # Moves Desktop, Documents, etc. to user_data_root
+
+# Role Definitions
+roles:
+  common:
+    description: "Essential tools for every machine"
+    apps:
+      - id: Microsoft.PowerToys
+      - id: 7zip.7zip
+      - id: Google.Chrome
+      - id: Microsoft.WindowsTerminal
+      - id: Git.Git
+    settings:
+      - enable_clipboard_history
+      - disable_search_web_results
+
+  productivity:
+    description: "Light office work and communication"
+    apps:
+      - id: SlackTechnologies.Slack
+      - id: Zoom.Zoom
+      - id: Microsoft.Outlook
+      - id: Notion.Notion
+    settings:
+      - set_dark_mode
+
+  gaming:
+    description: "Gaming setups and optimizations"
+    apps:
+      - id: Valve.Steam
+      - id: EpicGames.EpicGamesLauncher
+      - id: Discord.Discord
+    settings:
+      - enable_game_mode
+      - disable_mouse_acceleration
+
+  frontend-dev:
+    description: "Web and Frontend development"
+    apps:
+      - id: JetBrains.Toolbox
+      - id: Microsoft.VisualStudioCode
+      - id: OpenJS.NodeJS.LTS
+    settings: []
+
+  backend-dev:
+    description: "Backend, Docker, and Database tools"
+    apps:
+      - id: Docker.DockerDesktop
+      - id: Microsoft.VisualStudioCode
+      - id: Postman.Postman
+      - id: Python.Python.3
+    settings:
+      - enable_wsl
+      - associate_py_files
+
+  android-dev:
+    description: "Android mobile development"
+    apps:
+      - id: JetBrains.Toolbox
+      - id: Google.AndroidStudio
+      - id: Microsoft.OpenJDK.17
+    settings:
+      - set_java_home
+      - set_android_home
+
+# Detailed App Configuration (Optional overrides)
+apps_config:
+  Git.Git:
+    args: "/NoGuiHereIntegration"
+  Docker.DockerDesktop:
+    args: "--quiet"
+
+# System Settings Definitions (Maps keys in roles to functions)
+system_settings:
+  debloat_win11: true
+  remove_preinstalled_apps:
+    - Microsoft.GamingApp
+    - Microsoft.549981C3F5F10 # Cortana
+    - Microsoft.BingWeather
